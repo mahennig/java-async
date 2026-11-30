@@ -1,11 +1,6 @@
-pluginManagement {
-    repositories {
-        mavenCentral()
-        gradlePluginPortal()
-        mavenLocal()
-    }
-    plugins {
-        id "${quarkusPluginId}" version "${quarkusPluginVersion}"
-    }
+plugins {
+    // Lets Gradle download a matching JDK if no JDK 25 is installed.
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
-rootProject.name='quarkus-async-rest'
+
+rootProject.name = 'java-async'
