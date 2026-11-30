@@ -1,5 +1,6 @@
 package com.mahennig.async;
 
+import com.mahennig.async.benchmark.Benchmark;
 import com.mahennig.async.demos.BackpressureDemo;
 import com.mahennig.async.demos.ComparisonDemo;
 import com.mahennig.async.demos.CompositionDemo;
@@ -10,7 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Runs all demos, or only the ones named on the command line. */
+/** Runs the demos named on the command line, or all except the slow benchmark. */
 public final class Main {
 
     @FunctionalInterface
@@ -28,8 +29,10 @@ public final class Main {
         demos.put("composition", CompositionDemo::run);
         demos.put("backpressure", BackpressureDemo::run);
         demos.put("context", ContextDemo::run);
+        demos.put("benchmark", Benchmark::run); // takes minutes, so only runs when asked for
 
-        List<String> selected = args.length == 0 ? List.copyOf(demos.keySet()) : List.of(args);
+        List<String> selected = args.length > 0 ? List.of(args)
+                : demos.keySet().stream().filter(name -> !name.equals("benchmark")).toList();
         for (String name : selected) {
             Demo demo = demos.get(name);
             if (demo == null) {
