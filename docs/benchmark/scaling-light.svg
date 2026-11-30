@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="450" viewBox="0 0 760 450" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="How I/O time grows with the number of calls">
+<rect width="760" height="450" rx="8" fill="#ffffff"/>
+<text x="24.0" y="32.0" text-anchor="start" fill="#191919" font-size="16">How I/O time grows with the number of calls</text>
+<text x="24.0" y="54.0" text-anchor="start" fill="#666666" font-size="12">Median time, both axes logarithmic. 20 cores, Java 25, 2026-11-30</text>
+<line x1="24.0" y1="76.0" x2="42.0" y2="76.0" stroke="#257de0" stroke-width="3"/>
+<text x="50.0" y="80.0" text-anchor="start" fill="#666666" font-size="12">thread pool (one per core)</text>
+<line x1="254.0" y1="76.0" x2="272.0" y2="76.0" stroke="#f47230" stroke-width="3"/>
+<text x="280.0" y="80.0" text-anchor="start" fill="#666666" font-size="12">gatherer (max 256 at once)</text>
+<line x1="484.0" y1="76.0" x2="502.0" y2="76.0" stroke="#00b894" stroke-width="3"/>
+<text x="510.0" y="80.0" text-anchor="start" fill="#666666" font-size="12">virtual threads (no limit)</text>
+<line x1="70.0" y1="400.0" x2="670.0" y2="400.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="62.0" y="404.0" text-anchor="end" fill="#666666" font-size="12">10</text>
+<line x1="70.0" y1="327.0" x2="670.0" y2="327.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="331.0" text-anchor="end" fill="#666666" font-size="12">100</text>
+<line x1="70.0" y1="254.0" x2="670.0" y2="254.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="258.0" text-anchor="end" fill="#666666" font-size="12">1,000</text>
+<line x1="70.0" y1="181.0" x2="670.0" y2="181.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="185.0" text-anchor="end" fill="#666666" font-size="12">10,000</text>
+<line x1="70.0" y1="108.0" x2="670.0" y2="108.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="112.0" text-anchor="end" fill="#666666" font-size="12">100,000</text>
+<text x="90.0" y="420.0" text-anchor="middle" fill="#666666" font-size="12">10</text>
+<text x="276.7" y="420.0" text-anchor="middle" fill="#666666" font-size="12">100</text>
+<text x="463.3" y="420.0" text-anchor="middle" fill="#666666" font-size="12">1,000</text>
+<text x="650.0" y="420.0" text-anchor="middle" fill="#666666" font-size="12">10,000</text>
+<text x="370.0" y="440.0" text-anchor="middle" fill="#666666" font-size="12">number of calls</text>
+<text x="62.0" y="98.0" text-anchor="end" fill="#666666" font-size="12">ms</text>
+<polyline points="90.0,365.7 276.7,316.8 463.3,245.9 650.0,173.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="90.0" cy="365.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="276.7" cy="316.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="463.3" cy="245.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="650.0" cy="173.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="662.0" y="177.1" text-anchor="start" fill="#191919" font-size="12">12,811 ms</text>
+<polyline points="90.0,369.3 276.7,368.2 463.3,325.1 650.0,252.6" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="90.0" cy="369.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="276.7" cy="368.2" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="463.3" cy="325.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="650.0" cy="252.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="662.0" y="256.6" text-anchor="start" fill="#191919" font-size="12">1,044 ms</text>
+<polyline points="90.0,368.2 276.7,368.6 463.3,367.1 650.0,362.0" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="90.0" cy="368.2" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="276.7" cy="368.6" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="463.3" cy="367.1" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="650.0" cy="362.0" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="662.0" y="366.0" text-anchor="start" fill="#191919" font-size="12">33 ms</text>
+</svg>
