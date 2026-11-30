@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="CPU-bound: counting primes in 256 ranges">
+<rect width="760" height="390" rx="8" fill="#ffffff"/>
+<text x="24.0" y="32.0" text-anchor="start" fill="#191919" font-size="16">CPU-bound: counting primes in 256 ranges</text>
+<text x="24.0" y="54.0" text-anchor="start" fill="#666666" font-size="12">Median time in ms, shorter is better. 20 cores, Java 25, 2026-11-30</text>
+<text x="140.0" y="93.0" text-anchor="end" fill="#191919" font-size="13">sequential</text>
+<path d="M150 80 h516.0 q4.0 0 4.0 4.0 v10.0 q0 4.0 -4.0 4.0 h-516.0 z" fill="#257de0"/>
+<text x="678.0" y="93.0" text-anchor="start" fill="#666666" font-size="12">2,248</text>
+<text x="140.0" y="123.0" text-anchor="end" fill="#191919" font-size="13">platform-threads</text>
+<path d="M150 110 h46.5 q4.0 0 4.0 4.0 v10.0 q0 4.0 -4.0 4.0 h-46.5 z" fill="#257de0"/>
+<text x="208.5" y="123.0" text-anchor="start" fill="#666666" font-size="12">218</text>
+<text x="140.0" y="153.0" text-anchor="end" fill="#191919" font-size="13">thread-pool</text>
+<path d="M150 140 h45.3 q4.0 0 4.0 4.0 v10.0 q0 4.0 -4.0 4.0 h-45.3 z" fill="#257de0"/>
+<text x="207.3" y="153.0" text-anchor="start" fill="#666666" font-size="12">213</text>
+<text x="140.0" y="183.0" text-anchor="end" fill="#191919" font-size="13">fork-join</text>
+<path d="M150 170 h48.4 q4.0 0 4.0 4.0 v10.0 q0 4.0 -4.0 4.0 h-48.4 z" fill="#257de0"/>
+<text x="210.4" y="183.0" text-anchor="start" fill="#666666" font-size="12">227</text>
+<text x="140.0" y="213.0" text-anchor="end" fill="#191919" font-size="13">completable-future</text>
+<path d="M150 200 h47.2 q4.0 0 4.0 4.0 v10.0 q0 4.0 -4.0 4.0 h-47.2 z" fill="#257de0"/>
+<text x="209.2" y="213.0" text-anchor="start" fill="#666666" font-size="12">221</text>
+<text x="140.0" y="243.0" text-anchor="end" fill="#191919" font-size="13">parallel-stream</text>
+<path d="M150 230 h47.7 q4.0 0 4.0 4.0 v10.0 q0 4.0 -4.0 4.0 h-47.7 z" fill="#257de0"/>
+<text x="209.7" y="243.0" text-anchor="start" fill="#666666" font-size="12">223</text>
+<text x="140.0" y="273.0" text-anchor="end" fill="#191919" font-size="13">reactor</text>
+<path d="M150 260 h48.0 q4.0 0 4.0 4.0 v10.0 q0 4.0 -4.0 4.0 h-48.0 z" fill="#257de0"/>
+<text x="210.0" y="273.0" text-anchor="start" fill="#666666" font-size="12">225</text>
+<text x="140.0" y="303.0" text-anchor="end" fill="#191919" font-size="13">virtual-threads</text>
+<path d="M150 290 h44.9 q4.0 0 4.0 4.0 v10.0 q0 4.0 -4.0 4.0 h-44.9 z" fill="#257de0"/>
+<text x="206.9" y="303.0" text-anchor="start" fill="#666666" font-size="12">211</text>
+<text x="140.0" y="333.0" text-anchor="end" fill="#191919" font-size="13">structured</text>
+<path d="M150 320 h45.8 q4.0 0 4.0 4.0 v10.0 q0 4.0 -4.0 4.0 h-45.8 z" fill="#257de0"/>
+<text x="207.8" y="333.0" text-anchor="start" fill="#666666" font-size="12">215</text>
+<text x="140.0" y="363.0" text-anchor="end" fill="#191919" font-size="13">gatherer</text>
+<path d="M150 350 h46.1 q4.0 0 4.0 4.0 v10.0 q0 4.0 -4.0 4.0 h-46.1 z" fill="#257de0"/>
+<text x="208.1" y="363.0" text-anchor="start" fill="#666666" font-size="12">217</text>
+<line x1="150.0" y1="74.0" x2="150.0" y2="374.0" stroke="#c2c2c2" stroke-width="1"/>
+</svg>

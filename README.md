@@ -10,7 +10,7 @@ You need [JDK 25](https://adoptium.net/temurin/releases/?version=25). Gradle com
 ```bash
 git clone https://github.com/mahennig/java-async.git
 cd java-async
-./gradlew run                    # all demos
+./gradlew run                    # all demos except the benchmark
 ./gradlew run --args="failure"   # just one (or several)
 ./gradlew test
 ```
@@ -47,26 +47,72 @@ apply a task to a list of inputs and return the results in order.
 | `composition` | How does "load user, then orders and tips in parallel" read as CompletableFuture, Reactor and structured code? |
 | `backpressure` | What happens when the producer is faster than the consumer? (JDK `Flow` and Reactor) |
 | `context` | Does request context reach other threads? (`ScopedValue` vs `ThreadLocal`) |
+| `benchmark` | How do the times compare across workloads and sizes? Only runs when named. |
 
-## What to look for
+## Benchmark
 
-Sample from a 20-core Windows machine; your numbers will differ.
+```bash
+./gradlew run --args="benchmark"   # takes about 8 minutes, rewrites docs/benchmark
+```
 
-**I/O-bound** (200 calls of 25 ms)
+Each case is warmed up for one second, then measured 5 times; the median is shown. The numbers below
+come from one 20-core Windows machine, so yours will differ. All data, including minimum and maximum,
+is in [`results.csv`](docs/benchmark/results.csv).
 
-| Style | Time |
-|---|---|
-| sequential | ~5100 ms |
-| thread-pool, fork-join, completable-future, parallel-stream | ~270-290 ms |
-| platform-threads, reactor | ~50-70 ms |
-| virtual-threads, structured, gatherer | ~30-40 ms |
+### Waiting (I/O-bound)
 
-Pools sized to the CPU count can only wait for about 20 things at once.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/benchmark/io-dark.svg">
+  <img alt="Bar chart: for 1,000 calls of 25 ms, virtual threads and structured concurrency take about 30 ms, CPU-sized pools about 1,300 to 1,400 ms" src="docs/benchmark/io-light.svg">
+</picture>
 
-**CPU-bound:** every concurrent style lands in roughly the same place (~60 ms vs ~500 ms sequential).
-The cores are the limit, and virtual threads do not add any.
+Sequential is left out here: it would need at least 25 seconds. What matters is how many calls a style
+lets wait at the same time:
 
-**Failure** (40 tasks of 300 ms, one fails after 50 ms)
+- thread pool, fork/join, `CompletableFuture`, parallel stream: about one per core
+- Reactor: the size of `boundedElastic`, by default 10 per core (200 here)
+- gatherer: the limit set in this project (256)
+- platform threads, virtual threads, structured: all of them
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/benchmark/scaling-dark.svg">
+  <img alt="Line chart: with more calls, thread pool time grows first, then the gatherer limited to 256, while virtual threads stay almost flat" src="docs/benchmark/scaling-light.svg">
+</picture>
+
+| Calls of 25 ms | 10 | 100 | 1,000 | 10,000 |
+|---|--:|--:|--:|--:|
+| sequential | 257 ms | 2,560 ms | skipped | skipped |
+| thread pool | 29 ms | 138 ms | 1,292 ms | 12,811 ms |
+| platform threads | 28 ms | 42 ms | 95 ms | 732 ms |
+| reactor | 27 ms | 27 ms | 180 ms | 1,519 ms |
+| gatherer | 26 ms | 27 ms | 106 ms | 1,044 ms |
+| virtual threads | 27 ms | 27 ms | 28 ms | 33 ms |
+| structured | 27 ms | 27 ms | 29 ms | 37 ms |
+
+### Computing (CPU-bound)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/benchmark/cpu-dark.svg">
+  <img alt="Bar chart: sequential takes about 2,250 ms, every concurrent style between 210 and 230 ms" src="docs/benchmark/cpu-light.svg">
+</picture>
+
+Every concurrent style is about 10 times faster than sequential and they are all close together. The
+cores are the limit, and virtual threads do not add any.
+
+### Cost of the style itself
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/benchmark/overhead-dark.svg">
+  <img alt="Bar chart: for 10,000 trivial tasks, platform threads take about 700 ms, reactor 22 ms, all others under 5 ms" src="docs/benchmark/overhead-light.svg">
+</picture>
+
+With nothing to do per task, concurrency only costs time: plain sequential code is as fast as anything
+(0.02 ms). Parallel streams keep up because they hand out chunks of elements rather than one task per
+element. Creating 10,000 OS threads is by far the most expensive option.
+
+## Failure behaviour
+
+From the `failure` demo: 40 tasks of 300 ms, one of which fails after 50 ms.
 
 - `structured`, `reactor` and `gatherer` report the failure after about 50-60 ms and cancel the rest.
 - `thread-pool`, `virtual-threads`, `completable-future` and others report it only after the
@@ -77,8 +123,8 @@ The cores are the limit, and virtual threads do not add any.
 These results describe the implementations in this project. For example, an executor-based style can
 fail faster if you call `shutdownNow()` on the first error.
 
-The timings are single runs meant to show orders of magnitude, not rigorous benchmarks
-(use [JMH](https://github.com/openjdk/jmh) for that).
+The demos and this benchmark show orders of magnitude. For rigorous measurements use
+[JMH](https://github.com/openjdk/jmh).
 
 ## JavaScript, for contrast
 
